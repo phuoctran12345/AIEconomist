@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>PhoneStore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Thanh top + logo + search + nav -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <div class="logo-icon">📱</div>
+        <span class="logo-text">PhoneStore</span>
+      </div>
+    </div>
+
+    <!-- Nút hamburger cho mobile -->
+    <button class="nav-toggle" id="navToggle" aria-label="Mở menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav">
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Nhập từ khóa tìm kiếm..."
+        />
+        <button id="searchBtn">Tìm kiếm</button>
+      </div>
+
+      <a href="#" data-view="home" class="nav-link nav-home">Trang chủ</a>
+      <a href="#" data-view="products" class="nav-link">Sản phẩm</a>
+      <a href="#" data-view="contact" class="nav-link nav-contact">Liên hệ</a>
+
+      <span class="nav-spacer"></span>
+
+      <!-- Khi chưa đăng nhập -->
+      <a href="#" data-view="login" class="nav-link nav-login">Đăng nhập</a>
+      <a href="#" data-view="register" class="nav-link nav-register">Đăng ký</a>
+
+      <!-- Khi đã đăng nhập -->
+      <span class="nav-user hidden">
+        Xin chào, <span id="navUserName"></span>
+      </span>
+      <a href="#" data-view="cart" class="nav-link nav-cart hidden">
+        Giỏ hàng (<span id="cartCount">0</span>)
+      </a>
+      <a href="#" data-view="account" class="nav-link nav-account hidden">
+        Tài khoản
+      </a>
+      <a href="#" id="logoutBtn" class="nav-link nav-logout hidden">
+        Đăng xuất
+      </a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- Trang chủ / Landing -->
+    <section id="view-home" class="view active">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-content">
+          <p class="hero-badge">Cửa hàng công nghệ PhoneStore</p>
+          <h1>
+            Công nghệ <span class="hero-highlight">đẳng cấp</span><br />
+            cho cuộc sống hiện đại
+          </h1>
+          <p class="hero-subtitle">
+            Khám phá bộ sưu tập điện thoại mới nhất với giá tốt, bảo hành chính hãng,
+            giao hàng nhanh chóng.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" data-view="products">Khám phá ngay</button>
+            <button class="btn-secondary" data-view="login">Đăng nhập để mua</button>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>5000+</strong>
+              <span>Khách hàng tin tưởng</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Sản phẩm chính hãng</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span>Hỗ trợ tận tâm</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img
+            src="https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg?auto=compress&cs=tinysrgb&w=800"
+            alt="Điện thoại cao cấp"
+          />
+        </div>
+      </section>
+
+      <!-- Benefits -->
+      <section class="benefits">
+        <div class="benefit-item">
+          <span class="benefit-icon">🚚</span>
+          <div>
+            <p class="benefit-title">Giao hàng miễn phí</p>
+            <p class="benefit-desc">Miễn phí với đơn từ 500.000đ</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">🛡️</span>
+          <div>
+            <p class="benefit-title">Bảo hành chính hãng</p>
+            <p class="benefit-desc">Theo tiêu chuẩn nhà sản xuất</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">📞</span>
+          <div>
+            <p class="benefit-title">Hỗ trợ 24/7</p>
+            <p class="benefit-desc">Đội ngũ tư vấn nhiệt tình</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">💳</span>
+          <div>
+            <p class="benefit-title">Thanh toán an toàn</p>
+            <p class="benefit-desc">Nhiều phương thức linh hoạt</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Danh mục nổi bật -->
+      <section class="home-block">
+        <div class="home-block-header">
+          <h2>Danh mục sản phẩm</h2>
+        </div>
+        <div class="category-grid">
+          <div class="category-card">
+            <div class="category-icon">📱</div>
+            <p>Điện thoại</p>
+          </div>
+          <div class="category-card">
+            <div class="category-icon">💻</div>
+            <p>Laptop</p>
+          </div>
+          <div class="category-card">
+            <div class="category-icon">📲</div>
+            <p>Máy tính bảng</p>
+          </div>
+          <div class="category-card">
+            <div class="category-icon">🎧</div>
+            <p>Âm thanh</p>
+          </div>
+          <div class="category-card">
+            <div class="category-icon">⌚</div>
+            <p>Phụ kiện</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sản phẩm nổi bật -->
+      <section class="home-block">
+        <div class="home-block-header">
+          <h2>Sản phẩm nổi bật</h2>
+          <button class="btn-secondary" data-view="products">Xem tất cả</button>
+        </div>
+        <div id="featuredProducts" class="product-grid"></div>
+      </section>
+    </section>
+
+    <!-- Danh sách sản phẩm -->
+    <section id="view-products" class="view">
+      <h1>Tất cả sản phẩm</h1>
+
+      <div class="filters">
+        <div class="filter-group">
+          <label>Danh mục</label>
+          <select id="filterCategory">
+            <option value="">Tất cả</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Khoảng giá (VNĐ)</label>
+          <div class="price-range">
+            <input type="number" id="minPrice" placeholder="Từ" />
+            <input type="number" id="maxPrice" placeholder="Đến" />
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Sắp xếp</label>
+          <select id="sortBy">
+            <option value="">Mặc định</option>
+            <option value="priceAsc">Giá tăng dần</option>
+            <option value="priceDesc">Giá giảm dần</option>
+            <option value="nameAsc">Tên A → Z</option>
+            <option value="nameDesc">Tên Z → A</option>
+          </select>
+        </div>
+
+        <button id="applyFilterBtn" class="btn-primary">Áp dụng</button>
+      </div>
+
+      <div id="productList" class="product-grid"></div>
+
+      <div class="pagination">
+        <button id="prevPageBtn" class="btn-secondary">« Trang trước</button>
+        <span id="currentPage">1</span> / <span id="totalPages">1</span>
+        <button id="nextPageBtn" class="btn-secondary">Trang sau »</button>
+      </div>
+    </section>
+
+    <!-- Chi tiết sản phẩm -->
+    <section id="view-product-detail" class="view">
+      <button id="backToProducts" class="btn-secondary">&laquo; Quay lại</button>
+      <div id="productDetail" class="product-detail"></div>
+    </section>
+
+    <!-- Đăng ký -->
+    <section id="view-register" class="view auth-view">
+      <div class="auth-wrapper">
+        <div class="auth-header">
+          <h1>Đăng ký</h1>
+          <p>Tạo tài khoản mới để bắt đầu mua sắm tại PhoneStore.</p>
+        </div>
+        <form id="registerForm" class="form">
+          <div class="form-group">
+            <label for="regName">Họ tên</label>
+            <input type="text" id="regName" placeholder="Nguyễn Văn A" required />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email</label>
+            <input
+              type="email"
+              id="regEmail"
+              placeholder="name@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Mật khẩu</label>
+            <input
+              type="password"
+              id="regPassword"
+              placeholder="Tối thiểu 6 ký tự"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="regConfirmPassword">Nhập lại mật khẩu</label>
+            <input
+              type="password"
+              id="regConfirmPassword"
+              placeholder="Nhập lại mật khẩu"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-primary btn-full">Đăng ký</button>
+          <p class="form-note">
+            Đã có tài khoản?
+            <a href="#" data-view="login" class="link-to-login">Đăng nhập</a>
+          </p>
+          <p id="registerMessage" class="form-message"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Đăng nhập -->
+    <section id="view-login" class="view auth-view">
+      <div class="auth-wrapper">
+        <div class="auth-header">
+          <h1>Đăng nhập</h1>
+          <p>Chào mừng bạn quay trở lại PhoneStore.</p>
+        </div>
+        <form id="loginForm" class="form">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="name@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Mật khẩu</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Nhập mật khẩu"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-primary btn-full">Đăng nhập</button>
+          <p class="form-note">
+            Chưa có tài khoản?
+            <a href="#" data-view="register" class="link-to-register">Đăng ký ngay</a>
+          </p>
+          <p class="demo-note">Demo: demo@example.com / demo123</p>
+          <p id="loginMessage" class="form-message"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Giỏ hàng -->
+    <section id="view-cart" class="view">
+      <h1>Giỏ hàng</h1>
+      <div id="cartContent"></div>
+      <div class="cart-actions">
+        <button data-view="products" class="btn-secondary">
+          Tiếp tục mua sắm
+        </button>
+        <button id="goToCheckoutBtn" class="btn-primary">
+          Thanh toán
+        </button>
+      </div>
+    </section>
+
+    <!-- Thanh toán -->
+    <section id="view-checkout" class="view">
+      <h1>Thanh toán</h1>
+      <div id="checkoutSummary"></div>
+
+      <form id="checkoutForm" class="form">
+        <h2>Thông tin giao hàng</h2>
+        <div class="form-group">
+          <label>Họ tên</label>
+          <input type="text" id="shipName" required />
+        </div>
+        <div class="form-group">
+          <label>Số điện thoại</label>
+          <input type="tel" id="shipPhone" required />
+        </div>
+        <div class="form-group">
+          <label>Địa chỉ</label>
+          <textarea id="shipAddress" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Xác nhận đơn hàng</button>
+        <p id="checkoutMessage" class="form-message"></p>
+      </form>
+    </section>
+
+    <!-- Xác nhận đơn hàng -->
+    <section id="view-order-confirmation" class="view">
+      <h1>Đặt hàng thành công!</h1>
+      <div id="orderConfirmationDetail"></div>
+      <div class="cart-actions">
+        <button data-view="products" class="btn-secondary">
+          Tiếp tục mua sắm
+        </button>
+        <button data-view="account" class="btn-primary">
+          Xem lịch sử đơn hàng
+        </button>
+      </div>
+    </section>
+
+    <!-- Tài khoản của tôi -->
+    <section id="view-account" class="view">
+      <h1>Tài khoản của tôi</h1>
+      <div id="accountInfo" class="account-info"></div>
+      <h2>Lịch sử đơn hàng</h2>
+      <div id="orderHistory"></div>
+    </section>
+
+    <!-- Liên hệ -->
+    <section id="view-contact" class="view">
+      <div class="contact-card">
+        <div class="contact-intro">
+          <h1>Liên hệ</h1>
+          <p>
+            PhoneStore là dự án demo Frontend, không có backend.
+            Mọi dữ liệu tài khoản, giỏ hàng và đơn hàng chỉ được lưu trong trình duyệt của bạn.
+          </p>
+          <p>
+            Bạn có thể dùng dự án này để luyện HTML, CSS, JavaScript hoặc làm mẫu cho bài tập môn học.
+          </p>
+        </div>
+        <div class="contact-info">
+          <h2>Thông tin</h2>
+          <p><span class="contact-icon">📍</span> Địa chỉ: 123 Demo Street, TP. Hồ Chí Minh</p>
+          <p><span class="contact-icon">📞</span> Điện thoại: 0123 456 789</p>
+          <p><span class="contact-icon">✉️</span> Email: support@phonestore.demo</p>
+          <p><span class="contact-icon">💻</span> Công nghệ: HTML, CSS, JavaScript, LocalStorage</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">📱</div>
+          <span class="logo-text">PhoneStore</span>
+        </div>
+        <p class="footer-text">
+          Demo cửa hàng điện thoại dùng HTML, CSS, JavaScript và LocalStorage.
+        </p>
+      </div>
+      <div class="footer-contact">
+        <p><strong>Địa chỉ:</strong> 123 Demo Street, Quận 1, TP. Hồ Chí Minh</p>
+        <p><strong>Điện thoại:</strong> 0123 456 789</p>
+        <p><strong>Email:</strong> support@phonestore.demo</p>
+      </div>
+      <div class="footer-copy">
+        © 2025 PhoneStore. Tất cả quyền được bảo lưu.
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
